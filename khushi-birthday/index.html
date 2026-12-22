@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7d8e8">
+  <title>For Khushi 💗 | 21st Birthday</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="effects"></canvas>
+  <div class="floating-bg" aria-hidden="true">♡ ✦ ♡ ✧ ♡</div>
+
+  <!-- PASSWORD SCREEN -->
+  <section id="lockScreen" class="screen center">
+    <div class="glass lock-card">
+      <div class="big-heart">💗</div>
+      <p class="eyebrow">A LITTLE SURPRISE FOR SOMEONE SPECIAL</p>
+      <h1>Hey, Khushi!</h1>
+      <p>This little world is made just for you.</p>
+      <p>Enter your secret password to unlock it ✨</p>
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Your secret password"
+        autocomplete="off"
+      >
+
+      <button class="primary" onclick="unlock()">
+        Unlock My Surprise 💌
+      </button>
+
+      <p id="lockError" class="error"></p>
+    </div>
+  </section>
+
+  <!-- MAIN WEBSITE -->
+  <main id="website" class="hidden">
+
+    <header>
+      <a class="brand" href="#home">♡ For Khushi</a>
+
+      <div class="header-actions">
+        <button class="icon-btn" onclick="toggleNight()">🌙</button>
+        <button class="icon-btn" onclick="toggleMusic()">🎵</button>
+      </div>
+    </header>
+
+    <!-- AUTOMATIC MUSIC PLAYER -->
+    <div class="music-panel glass">
+      <span>🎶 Our little soundtrack</span>
+
+      <audio id="music" src="music/our-song.mp3" loop preload="auto"></audio>
+
+      <button onclick="toggleMusic()" id="musicButton">
+        ▶ Play Our Song
+      </button>
+
+      <label>
+        Volume
+        <input
+          id="volume"
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.4"
+        >
+      </label>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span>Surprise journey</span>
+        <span id="progressText">0% unlocked</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav">
+      <a href="#home">Home</a>
+      <a href="#countdown">Countdown</a>
+      <a href="#memories">Memories</a>
+      <a href="#letter">Letter</a>
+      <a href="#reasons">21 Reasons</a>
+      <a href="#game">Quiz</a>
+      <a href="#gift">Gift</a>
+    </nav>
+
+    <!-- HOME -->
+    <section id="home" class="hero section">
+      <div class="hero-content">
+        <p class="eyebrow">26 DECEMBER 2026 · A SPECIAL DAY</p>
+
+        <h1>Happy Birthday,<br><span>Khushi!</span> 🎀</h1>
+
+        <p class="hero-text">
+          To the girl who makes ordinary days feel magical.
+          Today, this little corner of the internet belongs entirely to you.
+        </p>
+
+        <a href="#countdown" class="primary link-button">
+          Begin the surprise ↓
+        </a>
+
+        <p class="small-note">Made with endless love by Amit ♡</p>
+      </div>
+
+      <div class="hero-art">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="hero-heart">💗</div>
+        <span class="sparkle s1">✦</span>
+        <span class="sparkle s2">♡</span>
+        <span class="sparkle s3">✧</span>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section id="countdown" class="section center">
+      <p class="eyebrow">THE SPECIAL DAY</p>
+      <h2>Counting down to your day 🎂</h2>
+
+      <div class="countdown glass">
+        <div><strong id="days">00</strong><span>Days</span></div>
+        <div><strong id="hours">00</strong><span>Hours</span></div>
+        <div><strong id="minutes">00</strong><span>Minutes</span></div>
+        <div><strong id="seconds">00</strong><span>Seconds</span></div>
+      </div>
+
+      <p id="birthdayMessage">
+        Every second brings us closer to celebrating you! 💕
+      </p>
+
+      <button class="primary" onclick="celebrate()">
+        Send some fireworks 🎆
+      </button>
+    </section>
+
+    <!-- BIRTHDAY CAKE -->
+    <section class="section center">
+      <p class="eyebrow">MAKE A WISH</p>
+      <h2>A cake just for you 🎂</h2>
+
+      <div class="cake" onclick="blowCandles()">
+        <div class="flame" id="flame">🔥</div>
+        <div class="candle"></div>
+        <div class="icing"></div>
+        <div class="cake-body">21</div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <p id="cakeMessage">
+        Tap the cake to make your birthday wish!
+      </p>
+    </section>
+
+    
+<!-- OUR 12 PHOTO MEMORIES -->
+<section id="memories" class="section">
+  <p class="eyebrow">OUR LITTLE WORLD</p>
+  <h2>12 Moments, Endless Memories 📸</h2>
+  <p class="muted">
+    Every picture holds a little piece of our story. 💗
+  </p>
+
+  <div class="gallery" id="gallery">
+
+    <div class="memory-card">
+      <img src="photos/photo1.jpg.jpeg" alt="Our memory 1" loading="lazy">
+      <span>Memory 01 ♡</span>
+    </div>
+
+    <div class="memory-card">
+      <img src="photos/photo2.jpg.jpeg" alt="Our memory 2" loading="lazy">
+      <span>Memory 02 ♡</span>
+    </div>
+
+    <div class="memory-card">
+      <img src="photos/photo3.jpg.jpeg" alt="Our memory 3" loading="lazy">
+      <span>Memory 03 ♡</span>
+    </div>
+
+    <div class="memory-card">
+      <img src="photos/photo4.jpg.jpeg" alt="Our memory 4" loading="lazy">
+      <span>Memory 04 ♡</span>
+    </div>
+
+    <div class="memory-card">
+      <img src="photos/photo5.jpg.jpeg" alt="Our memory 5" loading="lazy">
+      <span>Memory 05 ♡</span>
+    </div>
+
+    <div class="memory-card">
+      <img src="photos/photo6.jpg.jpeg" alt="Our memory 6" loading="lazy">
+      <span>Memory 06 ♡</span>
+    </div>
+
+    <div class="memory-card">
+      <img src="photos/photo7.jpg.jpeg" alt="Our memory 7" loading="lazy">
+      <span>Memory 07 ♡</span>
+    </div>
+
+    <div class="memory-card">
+      <img src="photos/photo8.jpg.jpeg" alt="Our memory 8" loading="lazy">
+      <span>Memory 08 ♡</span>
+    </div>
+
+    <div class="memory-card">
+      <img src="photos/photo9.jpg.jpeg" alt="Our memory 9" loading="lazy">
+      <span>Memory 09 ♡</span>
+    </div>
+
+    <div class="memory-card">
+      <img src="photos/photo10.jpg.jpeg" alt="Our memory 10" loading="lazy">
+      <span>Memory 10 ♡</span>
+    </div>
+
+    <div class="memory-card">
+      <img src="photos/photo11.jpg.jpeg" alt="Our memory 11" loading="lazy">
+      <span>Memory 11 ♡</span>
+    </div>
+
+    <div class="memory-card">
+      <img src="photos/photo12.jpg.jpeg" alt="Our memory 12" loading="lazy">
+      <span>Memory 12 ♡</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- OUR 6 VIDEOS -->
+<section id="videos" class="section">
+  <p class="eyebrow">MOVING MEMORIES</p>
+  <h2>Little Moments in Motion 🎬</h2>
+
+  <p class="muted">
+    Six little videos. A thousand reasons to smile.
+  </p>
+
+  <div class="video-gallery">
+
+    <div class="video-card">
+      <video controls preload="metadata" playsinline>
+        <source src="videos/video1.mp4" type="video/mp4">
+      </video>
+      <h3>Our Video 01 💗</h3>
+    </div>
+
+    <div class="video-card">
+      <video controls preload="metadata" playsinline>
+        <source src="videos/video2.mp4" type="video/mp4">
+      </video>
+      <h3>Our Video 02 💗</h3>
+    </div>
+
+    <div class="video-card">
+      <video controls preload="metadata" playsinline>
+        <source src="videos/video3.mp4" type="video/mp4">
+      </video>
+      <h3>Our Video 03 💗</h3>
+    </div>
+
+    <div class="video-card">
+      <video controls preload="metadata" playsinline>
+        <source src="videos/video4.mp4" type="video/mp4">
+      </video>
+      <h3>Our Video 04 💗</h3>
+    </div>
+
+    <div class="video-card">
+      <video controls preload="metadata" playsinline>
+        <source src="videos/video5.mp4" type="video/mp4">
+      </video>
+      <h3>Our Video 05 💗</h3>
+    </div>
+
+    <div class="video-card">
+      <video controls preload="metadata" playsinline>
+        <source src="videos/video6.mp4" type="video/mp4">
+      </video>
+      <h3>Our Video 06 💗</h3>
+    </div>
+
+  </div>
+</section>
+    <!-- TIMELINE -->
+    <section class="section">
+      <p class="eyebrow">FIVE MONTHS AND COUNTING</p>
+      <h2>A little timeline of us 🥹</h2>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <span>♡</span>
+          <div>
+            <h3>The beginning</h3>
+            <p>When two people started becoming something special.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <span>✦</span>
+          <div>
+            <h3>Our little moments</h3>
+            <p>Conversations, laughter and memories that became ours.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <span>💗</span>
+          <div>
+            <h3>Five months 22 days together</h3>
+            <p>And still so many beautiful chapters waiting to be written.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <span>∞</span>
+          <div>
+            <h3>What's next?</h3>
+            <p>More adventures, more smiles and more memories.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOVE LETTER -->
+    <section id="letter" class="section center">
+      <p class="eyebrow">JUST BETWEEN US</p>
+      <h2>A letter for you 💌</h2>
+
+      <div class="letter glass">
+        <p>My dearest Khushi,</p>
+
+        <p>
+          Happy 21st birthday! I wanted to make something different
+          for you, something you could open and explore whenever you
+          wanted to feel special.
+        </p>
+
+        <p>
+          These five months have given me so many little moments to
+          smile about. Thank you for being you, for the laughter,
+          the conversations and all the memories we are creating.
+        </p>
+
+        <p>
+          I hope this new chapter brings you happiness, confidence,
+          adventures and everything your heart wishes for.
+        </p>
+
+        <p>
+          Keep smiling, birthday girl. You deserve the world. 💗
+        </p>
+
+        <p class="signature">
+          Forever cheering for you,<br>Amit ♡
+        </p>
+      </div>
+    </section>
+
+    <!-- 21 REASONS -->
+    <section id="reasons" class="section">
+      <p class="eyebrow">21 LITTLE THINGS</p>
+      <h2>21 reasons why you're special 💗</h2>
+      <p class="muted">Tap each card to reveal a reason.</p>
+
+      <div id="reasonsGrid" class="reasons-grid"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="game" class="section center">
+      <p class="eyebrow">A LITTLE GAME</p>
+      <h2>How well do you know us? 💞</h2>
+
+      <div class="quiz glass">
+        <h3 id="question">Ready for a tiny relationship quiz?</h3>
+
+        <div id="answers" class="answers"></div>
+
+        <p id="quizFeedback"></p>
+
+        <button class="primary" id="nextQuestion" onclick="nextQuestion()">
+          Start quiz 💗
+        </button>
+      </div>
+    </section>
+
+    <!-- SECRET MESSAGE -->
+    <section class="section center">
+      <p class="eyebrow">A SECRET JUST FOR YOU</p>
+      <h2>Open when you need a smile ✨</h2>
+
+      <button class="primary" onclick="showSecret()">
+        Reveal secret message
+      </button>
+
+      <div id="secretMessage" class="glass secret hidden">
+        No matter how your day goes, there's someone out here
+        who is always rooting for you. Don't forget how wonderful you are. ♡
+      </div>
+    </section>
+
+    <!-- HIDDEN HEARTS -->
+    <section class="section">
+      <p class="eyebrow">A LITTLE TREASURE HUNT</p>
+      <h2>Find all 21 hidden hearts ❤️</h2>
+
+      <p class="muted">
+        Tap the hearts to collect them. Can you find them all?
+      </p>
+
+      <p id="heartCount">0 / 21 hearts found</p>
+
+      <div id="heartGrid" class="heart-grid"></div>
+    </section>
+
+    <!-- GIFT -->
+    <section id="gift" class="section center">
+      <p class="eyebrow">ONE LAST SURPRISE</p>
+      <h2>A little gift for you 🎁</h2>
+
+      <div class="gift-box" onclick="openGift()">
+        <div class="gift-lid"></div>
+        <div class="gift-ribbon"></div>
+        <div class="gift-body">🎁</div>
+      </div>
+
+      <button class="primary" onclick="openGift()">
+        Open your gift 💝
+      </button>
+
+      <div id="giftMessage" class="glass secret hidden">
+        <h3>Surprise, Khushi! 💗</h3>
+        <p>
+          Your gift is a promise of more laughter, more memories,
+          more adventures and many more birthdays to celebrate.
+        </p>
+        <p>Happy 21st birthday! 🥂</p>
+      </div>
+    </section>
+
+    <!-- FINAL CELEBRATION -->
+    <section class="final-section center">
+      <div class="big-heart">💗</div>
+      <p class="eyebrow">THE END OF THIS LITTLE SURPRISE</p>
+
+      <h1>But not the story...</h1>
+
+      <p>Here's to you, Khushi. Here's to 21. Here's to us.</p>
+
+      <h2>Happy Birthday! 🎂</h2>
+
+      <button class="primary" onclick="celebrate()">
+        Celebrate again 🎆
+      </button>
+
+      <p class="signature">Made with love by Amit ♡</p>
+    </section>
+
+    <footer>
+      Made with 💗 for Khushi · 26 December 2026
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
